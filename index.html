@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SV Kitchen – Symphony For The Soul</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tiro+Devanagari+Hindi:ital@0;1&family=Nunito:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --yellow: #FFD600;
+  --yellow-dark: #F0B400;
+  --yellow-deep: #C88F00;
+  --black: #0D0D0D;
+  --black2: #1A1A1A;
+  --black3: #252525;
+  --red: #D62828;
+  --green: #2E7D32;
+  --cream: #FFFDE7;
+  --text-light: #F5F5F5;
+  --text-muted: #BDBDBD;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--black);
+  color:var(--text-light);
+  overflow-x:hidden;
+}
+
+/* ── SCROLL PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:4px;background:var(--yellow);z-index:999;transition:width .1s;}
+
+/* ── MARQUEE TICKER ── */
+.ticker{
+  background:var(--yellow);
+  color:var(--black);
+  padding:10px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  position:relative;
+  z-index:50;
+}
+.ticker-inner{
+  display:inline-block;
+  animation:ticker 25s linear infinite;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;
+  letter-spacing:4px;
+}
+@keyframes ticker{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ── NAVBAR ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--black);
+  border-bottom:3px solid var(--yellow);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  box-shadow:0 4px 24px rgba(255,214,0,0.15);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;
+  color:var(--yellow);
+  letter-spacing:3px;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo .dot{
+  width:10px;height:10px;
+  background:var(--yellow);
+  border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  color:var(--text-light);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.82rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:color .25s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:0;height:2px;background:var(--yellow);
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--yellow);}
+.nav-links a:hover::after{width:100%;}
+.nav-order{
+  background:var(--yellow);color:var(--black);
+  padding:9px 22px;border-radius:4px;
+  font-weight:800;font-size:.8rem;letter-spacing:2px;
+  text-decoration:none;text-transform:uppercase;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 14px rgba(255,214,0,0.35);
+}
+.nav-order:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,214,0,0.5);}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:26px;height:2.5px;background:var(--yellow);border-radius:2px;transition:.3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mob-menu{
+  display:none;position:fixed;top:71px;left:0;right:0;z-index:99;
+  background:var(--black2);border-bottom:3px solid var(--yellow);
+  flex-direction:column;padding:20px 5%;gap:0;
+}
+.mob-menu.open{display:flex;animation:fadeDown .3s ease;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mob-menu a{
+  color:var(--text-light);text-decoration:none;
+  font-weight:700;font-size:.95rem;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 0;border-bottom:1px solid rgba(255,214,0,0.15);
+}
+.mob-menu a:last-child{border-bottom:none;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-50px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(50px);}to{opacity:1;transform:translateX(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes shimmer{
+  0%,100%{text-shadow:0 0 20px rgba(255,214,0,.3);}
+  50%{text-shadow:0 0 50px rgba(255,214,0,.9),0 0 80px rgba(255,214,0,.4);}
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,214,0,.5);}
+  50%{box-shadow:0 0 0 16px rgba(255,214,0,0);}
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.vis{opacity:1;transform:none;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  background:var(--black);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 5% 100px;
+}
+/* diagonal yellow slice */
+#hero::before{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:140px;
+  background:var(--yellow);
+  clip-path:polygon(0 100%,100% 100%,100% 60%,0 0);
+  z-index:1;
+}
+/* dot-grid bg */
+#hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,214,0,.08) 1px,transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,214,0,.12);
+  border:1px solid rgba(255,214,0,.4);
+  border-radius:30px;padding:6px 18px;
+  font-size:.75rem;letter-spacing:3px;
+  color:var(--yellow);font-weight:700;text-transform:uppercase;
+  margin-bottom:24px;
+  animation:fadeUp .8s ease forwards;opacity:0;
+}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,14vw,9rem);
+  line-height:.95;letter-spacing:4px;
+  color:var(--yellow);
+  animation:fadeUp .8s .2s ease forwards,shimmer 3s 1s infinite;
+  opacity:0;
+  margin-bottom:4px;
+}
+.hero-title span{color:var(--text-light);}
+.hero-sub{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:rgba(255,255,255,.6);
+  font-size:clamp(1rem,3vw,1.6rem);
+  animation:fadeUp .8s .4s ease forwards;opacity:0;
+  margin-bottom:36px;
+}
+.hero-divider{
+  display:flex;align-items:center;gap:16px;
+  justify-content:center;
+  margin-bottom:36px;
+  animation:fadeUp .8s .5s ease forwards;opacity:0;
+}
+.hero-divider span{width:60px;height:2px;background:var(--yellow);display:block;}
+.hero-divider em{color:var(--yellow);font-size:1.2rem;font-style:normal;}
+.hero-tags{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  margin-bottom:40px;
+  animation:fadeUp .8s .6s ease forwards;opacity:0;
+}
+.htag{
+  background:var(--black2);
+  border:1.5px solid rgba(255,214,0,.3);
+  color:var(--text-light);
+  font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:7px 18px;border-radius:3px;
+  transition:all .25s;
+}
+.htag:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow);}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .7s ease forwards;opacity:0;position:relative;z-index:2;
+}
+.btn-y{
+  background:var(--yellow);color:var(--black);
+  padding:15px 36px;font-weight:900;font-size:.85rem;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;border-radius:4px;
+  transition:transform .2s,box-shadow .2s;
+  animation:pulse 2s infinite;
+  box-shadow:0 6px 24px rgba(255,214,0,.4);
+}
+.btn-y:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,214,0,.6);}
+.btn-o{
+  background:transparent;color:var(--yellow);
+  padding:14px 36px;font-weight:800;font-size:.85rem;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;border-radius:4px;
+  border:2px solid var(--yellow);
+  transition:all .2s;
+}
+.btn-o:hover{background:rgba(255,214,0,.1);}
+
+/* floating stars */
+.hero-stat{
+  position:absolute;
+  background:var(--yellow);color:var(--black);
+  border-radius:12px;padding:14px 20px;text-align:center;
+  box-shadow:0 8px 32px rgba(255,214,0,.35);
+  animation:float 4s ease-in-out infinite;
+  z-index:3;
+}
+.hero-stat-r{right:5%;top:22%;animation-delay:.8s;}
+.hero-stat-l{left:5%;top:30%;animation-delay:0s;}
+.hero-stat .big{font-family:'Bebas Neue',sans-serif;font-size:2rem;display:block;line-height:1;}
+.hero-stat small{font-size:.65rem;font-weight:800;letter-spacing:2px;opacity:.7;text-transform:uppercase;}
+
+/* party banner */
+.party-strip{
+  position:relative;z-index:2;
+  background:var(--yellow);color:var(--black);
+  text-align:center;padding:18px 20px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1rem,3vw,1.4rem);
+  letter-spacing:4px;
+}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{text-align:center;margin-bottom:52px;}
+.sec-kicker{
+  font-size:.72rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--yellow);font-weight:800;display:block;margin-bottom:10px;
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,6vw,3.5rem);
+  letter-spacing:3px;
+  color:var(--text-light);
+  line-height:1;
+}
+.sec-title em{color:var(--yellow);font-style:normal;}
+.sec-rule{
+  display:flex;align-items:center;gap:12px;justify-content:center;margin-top:14px;
+}
+.sec-rule span{width:50px;height:2px;background:var(--yellow);display:block;}
+.sec-rule i{color:var(--yellow);font-style:normal;}
+
+/* ── ABOUT ── */
+#about{
+  padding:100px 5%;
+  background:var(--black2);
+  position:relative;overflow:hidden;
+}
+#about::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:100px;
+  background:var(--yellow);
+  clip-path:polygon(0 0,100% 0,100% 40%,0 100%);
+}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  max-width:1100px;margin:0 auto;align-items:center;
+  position:relative;z-index:1;
+}
+.about-visual{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.about-circle{
+  width:clamp(240px,35vw,320px);height:clamp(240px,35vw,320px);
+  border-radius:50%;border:3px solid var(--yellow);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:30px;
+  background:var(--black);
+  position:relative;
+  box-shadow:0 0 60px rgba(255,214,0,.2);
+}
+.about-circle::before{
+  content:'';position:absolute;inset:-12px;
+  border-radius:50%;border:1px dashed rgba(255,214,0,.3);
+  animation:spin 20s linear infinite;
+}
+.about-circle .big-r{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:4rem;color:var(--yellow);display:block;line-height:1;
+}
+.about-circle p{font-size:.8rem;color:rgba(255,255,255,.6);letter-spacing:1px;margin-top:4px;}
+.about-circle .stars{color:var(--yellow);font-size:1.2rem;margin:8px 0;}
+
+.about-text{}
+.about-text h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  color:var(--yellow);letter-spacing:2px;margin-bottom:20px;
+}
+.about-text p{
+  color:rgba(255,255,255,.75);line-height:1.85;font-size:.98rem;margin-bottom:16px;
+}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.chip{
+  background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.3);
+  color:var(--yellow);padding:6px 16px;border-radius:3px;
+  font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+}
+
+/* ── SPECIALITIES ── */
+#specials{
+  padding:100px 5%;background:var(--black);
+}
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));
+  gap:16px;max-width:1100px;margin:0 auto;
+}
+.spec-card{
+  background:var(--black2);
+  border:2px solid rgba(255,214,0,.15);
+  border-radius:8px;padding:28px 16px;
+  text-align:center;
+  transition:all .3s;cursor:default;
+}
+.spec-card:hover{
+  border-color:var(--yellow);
+  background:rgba(255,214,0,.06);
+  transform:translateY(-6px);
+  box-shadow:0 12px 32px rgba(255,214,0,.15);
+}
+.spec-icon{font-size:2.4rem;display:block;margin-bottom:12px;animation:float 4s ease-in-out infinite;}
+.spec-card:nth-child(2) .spec-icon{animation-delay:.4s;}
+.spec-card:nth-child(3) .spec-icon{animation-delay:.8s;}
+.spec-card:nth-child(4) .spec-icon{animation-delay:1.2s;}
+.spec-card:nth-child(5) .spec-icon{animation-delay:1.6s;}
+.spec-card:nth-child(6) .spec-icon{animation-delay:2s;}
+.spec-name{
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;
+  letter-spacing:2px;color:var(--yellow);margin-bottom:4px;
+}
+.spec-desc{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.5;}
+
+/* ── MENU ── */
+#menu{
+  padding:100px 5%;
+  background:var(--cream);
+}
+#menu .sec-title{color:var(--black);}
+#menu .sec-rule span{background:var(--black);}
+#menu .sec-rule i{color:var(--black);}
+#menu .sec-kicker{color:var(--red);}
+
+.menu-tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:44px;
+}
+.mtab{
+  background:transparent;border:2px solid rgba(0,0,0,.18);
+  color:var(--black2);font-family:'Nunito',sans-serif;
+  font-weight:800;font-size:.73rem;letter-spacing:2px;text-transform:uppercase;
+  padding:8px 20px;border-radius:4px;cursor:pointer;transition:all .25s;
+}
+.mtab:hover,.mtab.active{
+  background:var(--black);color:var(--yellow);border-color:var(--black);
+}
+.mpanel{display:none;}
+.mpanel.active{display:block;animation:fadeUp .4s ease;}
+
+.menu-grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
+  gap:20px;max-width:1200px;margin:0 auto;
+}
+.mcard{
+  background:white;border-radius:8px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  border:2px solid transparent;
+  transition:all .3s;
+}
+.mcard:hover{border-color:var(--yellow-dark);box-shadow:0 8px 32px rgba(255,214,0,.2);transform:translateY(-3px);}
+.mcard-head{
+  background:var(--black);color:var(--yellow);
+  padding:12px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mcard-cat{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;}
+.vdot{width:12px;height:12px;border-radius:50%;border:2px solid #4CAF50;display:inline-block;}
+.ndot{width:12px;height:12px;border-radius:50%;border:2px solid #E53935;display:inline-block;}
+.mcard-body{padding:14px 18px;}
+.mitem{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:7px 0;border-bottom:1px dashed rgba(0,0,0,.08);
+}
+.mitem:last-child{border-bottom:none;}
+.mitem-name{font-size:.88rem;color:#222;flex:1;padding-right:10px;line-height:1.35;}
+.mitem-price{
+  font-family:'Bebas Neue',sans-serif;font-size:.95rem;
+  color:var(--red);white-space:nowrap;
+}
+
+/* Best-sellers badges */
+.best-sellers{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));
+  gap:16px;max-width:1200px;margin:0 auto 44px;
+}
+.bs-card{
+  background:var(--black);border-radius:8px;padding:22px 18px;
+  border:2px solid rgba(255,214,0,.2);
+  transition:all .3s;text-align:center;
+}
+.bs-card:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:0 8px 28px rgba(255,214,0,.2);}
+.bs-icon{font-size:2.2rem;display:block;margin-bottom:10px;}
+.bs-name{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--yellow);margin-bottom:4px;}
+.bs-price{font-family:'Bebas Neue',sans-serif;color:#E53935;font-size:1.1rem;margin-top:8px;display:block;}
+
+/* ── ORDER ONLINE ── */
+#order{
+  padding:80px 5%;
+  background:var(--yellow);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+#order::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(0,0,0,.05) 1.5px,transparent 1.5px);
+  background-size:24px 24px;
+}
+#order h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,6vw,3.5rem);
+  color:var(--black);letter-spacing:4px;
+  margin-bottom:10px;position:relative;z-index:1;
+}
+#order p{color:rgba(0,0,0,.7);font-size:1rem;margin-bottom:32px;position:relative;z-index:1;}
+.order-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.obtn{
+  background:var(--black);color:var(--yellow);
+  padding:14px 36px;border-radius:4px;
+  font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;
+  display:flex;align-items:center;gap:10px;
+}
+.obtn:hover{background:var(--black2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.obtn-z{background:#E23744;}
+.obtn-z:hover{background:#c82c3a;}
+.obtn-s{background:#FC8019;}
+.obtn-s:hover{background:#e57217;}
+
+/* ── CONTACT ── */
+#contact{
+  padding:100px 5%;background:var(--black2);
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  max-width:1000px;margin:0 auto;align-items:start;
+}
+.contact-block h3{
+  font-family:'Bebas Neue',sans-serif;font-size:1.6rem;
+  color:var(--yellow);letter-spacing:2px;margin-bottom:28px;
+}
+.crow{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start;}
+.cicon{font-size:1.4rem;flex-shrink:0;}
+.crow h4{
+  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:4px;font-weight:800;
+}
+.crow p,.crow a{font-size:.95rem;color:rgba(255,255,255,.7);text-decoration:none;line-height:1.6;}
+.crow a:hover{color:var(--yellow);}
+.hours-t{width:100%;border-collapse:collapse;}
+.hours-t td{
+  padding:8px 0;border-bottom:1px dashed rgba(255,214,0,.12);
+  font-size:.88rem;color:rgba(255,255,255,.65);
+}
+.hours-t td:first-child{color:var(--yellow);font-weight:700;width:45%;}
+.hours-t tr:last-child td{border-bottom:none;}
+.map-box{
+  border:2px solid rgba(255,214,0,.25);border-radius:8px;overflow:hidden;
+  height:300px;background:var(--black3);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;position:relative;
+}
+.map-box iframe{width:100%;height:100%;border:none;filter:invert(90%) hue-rotate(180deg) saturate(.8);}
+.badge-open{
+  display:inline-block;background:rgba(46,125,50,.2);
+  border:1px solid rgba(76,175,80,.4);color:#81C784;
+  font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 12px;border-radius:20px;margin-left:10px;font-weight:700;
+}
+.party-cta{
+  background:rgba(255,214,0,.07);border:2px solid rgba(255,214,0,.3);
+  border-radius:8px;padding:24px 20px;text-align:center;margin-top:24px;
+}
+.party-cta h4{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--yellow);margin-bottom:6px;}
+.party-cta p{font-size:.85rem;color:rgba(255,255,255,.6);}
+.party-cta a{
+  display:inline-block;margin-top:14px;
+  background:var(--yellow);color:var(--black);
+  padding:10px 28px;font-weight:800;font-size:.78rem;letter-spacing:2px;
+  text-decoration:none;border-radius:4px;text-transform:uppercase;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:3px solid var(--yellow);
+  padding:50px 5% 28px;text-align:center;
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;color:var(--yellow);
+  letter-spacing:4px;display:block;margin-bottom:6px;
+  animation:shimmer 4s infinite;
+}
+.footer-tag{font-style:italic;color:rgba(255,255,255,.4);font-size:.88rem;margin-bottom:28px;display:block;}
+.footer-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.footer-links a{
+  color:rgba(255,255,255,.5);text-decoration:none;
+  font-size:.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--yellow);}
+.footer-rule{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--yellow),transparent);margin:0 auto 20px;}
+.footer-copy{color:rgba(255,255,255,.25);font-size:.72rem;letter-spacing:1px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  .nav-links,.nav-order{display:none;}
+  .hamburger{display:flex;}
+  .hero-stat{display:none;}
+  .about-inner{grid-template-columns:1fr;gap:40px;}
+  .contact-grid{grid-template-columns:1fr;gap:40px;}
+}
+@media(max-width:480px){
+  .spec-grid{grid-template-columns:1fr 1fr;}
+  .hero-tags{gap:7px;}
+  .htag{font-size:.7rem;padding:6px 12px;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    🍜 CHINESE &nbsp;·&nbsp; 🍟 FRENCH FRIES &nbsp;·&nbsp; 🍗 FRIED CHICKEN &nbsp;·&nbsp; 🍔 BURGERS &nbsp;·&nbsp; 🥟 MOMOS &nbsp;·&nbsp; 🥪 SANDWICH &nbsp;·&nbsp; 🍦 ICE CREAM &nbsp;·&nbsp; 🥤 SHAKES &nbsp;·&nbsp; 🎉 PARTY ORDERS WELCOME &nbsp;·&nbsp; 📦 ORDER ON ZOMATO & SWIGGY &nbsp;·&nbsp; 🍜 CHINESE &nbsp;·&nbsp; 🍟 FRENCH FRIES &nbsp;·&nbsp; 🍗 FRIED CHICKEN &nbsp;·&nbsp; 🍔 BURGERS &nbsp;·&nbsp; 🥟 MOMOS &nbsp;·&nbsp; 🥪 SANDWICH &nbsp;·&nbsp; 🍦 ICE CREAM &nbsp;·&nbsp; 🥤 SHAKES &nbsp;·&nbsp; 🎉 PARTY ORDERS WELCOME &nbsp;·&nbsp; 📦 ORDER ON ZOMATO & SWIGGY &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    SV Kitchen
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:09393955550" class="nav-order">📞 Call Us</a>
+  <div class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobmenu">
+  <a href="#about" onclick="closeM()">About</a>
+  <a href="#specials" onclick="closeM()">Specials</a>
+  <a href="#menu" onclick="closeM()">Menu</a>
+  <a href="#contact" onclick="closeM()">Contact</a>
+  <a href="tel:09393955550" onclick="closeM()">📞 093939 55550</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Floating stats -->
+  <div class="hero-stat hero-stat-l" style="opacity:0;animation:scaleIn .8s 1.4s forwards,float 4s 2s ease-in-out infinite;">
+    <span class="big">4.8</span>
+    <div style="color:#555;font-size:.8rem;">★★★★★</div>
+    <small>RATING</small>
+  </div>
+  <div class="hero-stat hero-stat-r" style="opacity:0;animation:scaleIn .8s 1.6s forwards,float 4s 2.2s ease-in-out infinite;">
+    <span class="big">₹200</span>
+    <small>FROM JUST</small>
+  </div>
+
+  <div class="hero-badge">⚡ Symphony For The Soul</div>
+  <div class="hero-title">SV&nbsp;<span>Kitchen</span></div>
+  <div class="hero-sub">Malkajgiri's Favourite Street-Food Destination</div>
+
+  <div class="hero-divider">
+    <span></span>
+    <em>✦</em>
+    <span></span>
+  </div>
+
+  <div class="hero-tags">
+    <span class="htag">🍜 Chinese</span>
+    <span class="htag">🍗 Fried Chicken</span>
+    <span class="htag">🍔 Burgers</span>
+    <span class="htag">🥟 Momos</span>
+    <span class="htag">🥪 Sandwich</span>
+    <span class="htag">🍟 French Fries</span>
+    <span class="htag">🍦 Ice Cream</span>
+    <span class="htag">🥤 Shakes</span>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#menu" class="btn-y">Explore Menu</a>
+    <a href="tel:09393955550" class="btn-o">Call & Order</a>
+  </div>
+</section>
+
+<!-- PARTY STRIP -->
+<div class="party-strip">
+  🎉 WE UNDERTAKE PARTY ORDERS ALSO — CALL 093939 55550 🎉
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-circle">
+        <span class="big-r">4.8</span>
+        <div class="stars">★★★★★</div>
+        <p>35+ Happy Reviews</p>
+        <p style="margin-top:8px;color:rgba(255,214,0,.8);font-size:.72rem;letter-spacing:2px;font-weight:700;">TOP RATED</p>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <h3>Where Every Bite is a Symphony</h3>
+      <p>SV Kitchen is Venkateshwara Nagar's beloved street-food haven, bringing you an exciting fusion of Chinese flavours and Indian soul food. From sizzling starters to hearty noodles and rice, every dish is crafted with love and fresh ingredients.</p>
+      <p>Rated 4.8 by our loyal customers, we take pride in quality, taste, and value. Available for dine-in, takeaway, and online delivery via Zomato and Swiggy.</p>
+      <div class="about-chips">
+        <span class="chip">✅ Dine-In</span>
+        <span class="chip">📦 Takeaway</span>
+        <span class="chip">🛵 Zomato</span>
+        <span class="chip">🛵 Swiggy</span>
+        <span class="chip">🎉 Party Orders</span>
+        <span class="chip">⚡ Opens 10 AM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALITIES -->
+<section id="specials">
+  <div class="sec-hdr reveal">
+    <span class="sec-kicker">What We Do Best</span>
+    <h2 class="sec-title">Our <em>Specialities</em></h2>
+    <div class="sec-rule"><span></span><i>✦</i><span></span></div>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-card reveal"><span class="spec-icon">🍜</span><div class="spec-name">Chinese</div><div class="spec-desc">Noodles, fried rice, manchurian & more</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🍗</span><div class="spec-name">Starters</div><div class="spec-desc">Crispy chicken, veg & egg starters</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🍟</span><div class="spec-name">French Fries</div><div class="spec-desc">Salted & Peri Peri seasoned fries</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🍔</span><div class="spec-name">Burgers</div><div class="spec-desc">Juicy, freshly-made burgers</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🥟</span><div class="spec-name">Momos</div><div class="spec-desc">Steamed & fried delicious momos</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🥤</span><div class="spec-name">Shakes & Ice Cream</div><div class="spec-desc">Cool refreshing desserts & beverages</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🍛</span><div class="spec-name">Biryani</div><div class="spec-desc">Chicken Biryani & Chicken 65 Biryani</div></div>
+    <div class="spec-card reveal"><span class="spec-icon">🎉</span><div class="spec-name">Party Orders</div><div class="spec-desc">Bulk orders for any occasion</div></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="sec-hdr reveal">
+    <span class="sec-kicker">Full Menu</span>
+    <h2 class="sec-title" style="color:var(--black)">Our <em style="color:var(--red)">Menu</em></h2>
+    <div class="sec-rule"><span style="background:var(--black)"></span><i style="color:var(--black)">✦</i><span style="background:var(--black)"></span></div>
+  </div>
+
+  <!-- Best sellers -->
+  <div class="best-sellers reveal">
+    <div class="bs-card"><span class="bs-icon">🍗</span><div class="bs-name">Chicken Majestic</div><div style="font-size:.78rem;color:rgba(255,255,255,.5)">House Special</div><span class="bs-price">₹200</span></div>
+    <div class="bs-card"><span class="bs-icon">🍜</span><div class="bs-name">Schezwan Noodles</div><div style="font-size:.78rem;color:rgba(255,255,255,.5)">Most Ordered</div><span class="bs-price">₹140</span></div>
+    <div class="bs-card"><span class="bs-icon">🍳</span><div class="bs-name">Honey Chicken</div><div style="font-size:.78rem;color:rgba(255,255,255,.5)">Fan Favourite</div><span class="bs-price">₹170</span></div>
+    <div class="bs-card"><span class="bs-icon">🍟</span><div class="bs-name">Peri Peri Fries</div><div style="font-size:.78rem;color:rgba(255,255,255,.5)">Best Snack</div><span class="bs-price">₹120</span></div>
+    <div class="bs-card"><span class="bs-icon">🍛</span><div class="bs-name">Chicken 65 Biryani</div><div style="font-size:.78rem;color:rgba(255,255,255,.5)">Crowd Pleaser</div><span class="bs-price">₹200</span></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="menu-tabs">
+    <button class="mtab active" onclick="switchTab('fries')">🍟 Fries</button>
+    <button class="mtab" onclick="switchTab('vegstart')">🥦 Veg Starters</button>
+    <button class="mtab" onclick="switchTab('eggstart')">🍳 Egg Starters</button>
+    <button class="mtab" onclick="switchTab('chistart')">🍗 Chicken Starters</button>
+    <button class="mtab" onclick="switchTab('noodles')">🍜 Noodles</button>
+    <button class="mtab" onclick="switchTab('rice')">🍚 Fried Rice</button>
+    <button class="mtab" onclick="switchTab('biryani')">🍛 Biryani</button>
+  </div>
+
+  <!-- FRIES -->
+  <div class="mpanel active" id="panel-fries">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">French Fries</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Salted French Fries</span><span class="mitem-price">₹100</span></div>
+          <div class="mitem"><span class="mitem-name">Peri Peri French Fries</span><span class="mitem-price">₹120</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VEG STARTERS -->
+  <div class="mpanel" id="panel-vegstart">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Veg Starters</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Veg Manchurian</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Veg 65</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Chilli Veg</span><span class="mitem-price">₹130</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Paneer Starters</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Paneer Manchurian</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer 65</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chilli Paneer</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Majestic (Spl)</span><span class="mitem-price">₹200</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Baby Corn</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Baby Corn Manchurian</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Baby Corn 65</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chilli Baby Corn</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Pepper Baby Corn</span><span class="mitem-price">₹170</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Mushroom</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Mushroom Manchurian</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Mushroom 65</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chilli Mushroom</span><span class="mitem-price">₹170</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EGG STARTERS -->
+  <div class="mpanel" id="panel-eggstart">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Egg Starters</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Egg Manchurian</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Egg 65</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chilli Egg</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Pepper Egg</span><span class="mitem-price">₹170</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHICKEN STARTERS -->
+  <div class="mpanel" id="panel-chistart">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Chicken Starters</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Chicken Manchurian</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken 65</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chilli Chicken</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Coriander Chicken</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Lemon Chicken</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Honey Chicken</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Lollipop</span><span class="mitem-price">₹170</span></div>
+          <div class="mitem"><span class="mitem-name">Pepper Chicken</span><span class="mitem-price">₹200</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Majestic (Spl)</span><span class="mitem-price">₹200</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOODLES -->
+  <div class="mpanel" id="panel-noodles">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Veg Noodles</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Veg Noodles</span><span class="mitem-price">₹110</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Manchurian Noodles</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Pepper Noodles</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Schezwan Noodles</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Garlic Noodles</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Hakka Noodles</span><span class="mitem-price">₹120</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Paneer Noodles</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Veg Paneer Noodles</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Pepper Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Schezwan Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Hakka Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Garlic Noodles</span><span class="mitem-price">₹130</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Egg Noodles</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Egg Noodles</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Manchurian Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Pepper Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Schezwan Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Garlic Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Hakka Noodles</span><span class="mitem-price">₹130</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Chicken Noodles</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Chicken Noodles</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Pepper Noodles</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Schezwan Noodles</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Garlic Noodles</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Hakka Noodles</span><span class="mitem-price">₹140</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIED RICE -->
+  <div class="mpanel" id="panel-rice">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Veg Fried Rice</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Veg Fried Rice</span><span class="mitem-price">₹120</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Manchurian Fried Rice</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Schezwan Fried Rice</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Garlic Fried Rice</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Veg Pepper Fried Rice</span><span class="mitem-price">₹130</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Paneer Fried Rice</span><span class="vdot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Paneer Fried Rice</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Pepper Fried Rice</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Schezwan Fried Rice</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Paneer Garlic Fried Rice</span><span class="mitem-price">₹140</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Egg Fried Rice</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Egg Fried Rice</span><span class="mitem-price">₹130</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Manchurian Fried Rice</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Pepper Fried Rice</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Schezwan Fried Rice</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Egg Garlic Fried Rice</span><span class="mitem-price">₹140</span></div>
+        </div>
+      </div>
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Chicken Fried Rice</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Chicken Fried Rice</span><span class="mitem-price">₹140</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Pepper Fried Rice</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Schezwan Fried Rice</span><span class="mitem-price">₹150</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken Garlic Fried Rice</span><span class="mitem-price">₹150</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIRYANI -->
+  <div class="mpanel" id="panel-biryani">
+    <div class="menu-grid2">
+      <div class="mcard reveal">
+        <div class="mcard-head"><span class="mcard-cat">Biryani</span><span class="ndot"></span></div>
+        <div class="mcard-body">
+          <div class="mitem"><span class="mitem-name">Chicken Biryani</span><span class="mitem-price">₹180</span></div>
+          <div class="mitem"><span class="mitem-name">Chicken 65 Biryani</span><span class="mitem-price">₹200</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER ONLINE -->
+<section id="order">
+  <h2>Order Online Now</h2>
+  <p>Get SV Kitchen delivered fresh to your doorstep — available on Zomato & Swiggy</p>
+  <div class="order-btns">
+    <a href="#" class="obtn obtn-z">🔴 Order on Zomato</a>
+    <a href="#" class="obtn obtn-s">🟠 Order on Swiggy</a>
+    <a href="tel:09393955550" class="obtn">📞 Call Directly</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-hdr reveal">
+    <span class="sec-kicker">Find Us</span>
+    <h2 class="sec-title">Visit <em>SV Kitchen</em></h2>
+    <div class="sec-rule"><span></span><i>✦</i><span></span></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-block reveal">
+      <h3>Get In Touch</h3>
+
+      <div class="crow">
+        <span class="cicon">📍</span>
+        <div>
+          <h4>Address</h4>
+          <p>Vasanthapuri Colony Rd, Vasanthapuri Colony,<br>Venkateshwara Nagar, Malkajgiri,<br>Secunderabad, Telangana 500047</p>
+        </div>
+      </div>
+
+      <div class="crow">
+        <span class="cicon">📞</span>
+        <div>
+          <h4>Phone</h4>
+          <p><a href="tel:09393955550">093939 55550</a></p>
+        </div>
+      </div>
+
+      <div class="crow">
+        <span class="cicon">🕙</span>
+        <div>
+          <h4>Hours <span class="badge-open">Open Today</span></h4>
+          <table class="hours-t">
+            <tr><td>Mon – Sun</td><td>10:00 AM – Late</td></tr>
+            <tr><td>Dine-In</td><td>Available</td></tr>
+            <tr><td>Takeaway</td><td>Available</td></tr>
+            <tr><td>Delivery</td><td>Zomato · Swiggy</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="party-cta">
+        <h4>🎉 Party Orders</h4>
+        <p>Planning a party or event? We undertake bulk orders for all occasions.</p>
+        <a href="tel:09393955550">Call to Book</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806!2d78.513!3d17.449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zSFYgS2l0Y2hlbiBNYWxrYWpnaXJp!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen loading="lazy"
+          title="SV Kitchen location"
+        ></iframe>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.google.com/maps/search/SV+kitchen+malkajgiri" target="_blank"
+           style="flex:1;display:block;background:var(--black);color:var(--yellow);text-align:center;padding:13px;font-weight:800;font-size:.78rem;letter-spacing:2px;text-decoration:none;border:2px solid rgba(255,214,0,.3);border-radius:4px;text-transform:uppercase;">
+          📍 Google Maps
+        </a>
+        <a href="tel:09393955550"
+           style="flex:1;display:block;background:var(--yellow);color:var(--black);text-align:center;padding:13px;font-weight:800;font-size:.78rem;letter-spacing:2px;text-decoration:none;border-radius:4px;text-transform:uppercase;">
+          📞 Call Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">⚡ SV Kitchen</span>
+  <span class="footer-tag">"Symphony For The Soul" — Malkajgiri, Secunderabad</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#specials">Specials</a>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:09393955550">093939 55550</a>
+  </div>
+  <div class="footer-rule"></div>
+  <div class="footer-copy">© 2025 SV Kitchen · Vasanthapuri Colony, Venkateshwara Nagar, Malkajgiri · Available on Zomato & Swiggy</div>
+</footer>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const p=document.getElementById('prog');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  p.style.width=pct+'%';
+});
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Tab switching
+function switchTab(id){
+  document.querySelectorAll('.mtab').forEach(t=>{
+    t.classList.remove('active');
+    if(t.getAttribute('onclick').includes(id))t.classList.add('active');
+  });
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById('panel-'+id);
+  panel.classList.add('active');
+  // Re-trigger reveals
+  panel.querySelectorAll('.reveal').forEach(el=>{
+    el.classList.remove('vis');
+    setTimeout(()=>obs.observe(el),10);
+  });
+}
+
+// Hamburger
+const ham=document.getElementById('ham');
+const mob=document.getElementById('mobmenu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+function closeM(){ham.classList.remove('open');mob.classList.remove('open');}
+
+// Hero animations fill-mode
+document.querySelectorAll('.hero-badge,.hero-title,.hero-sub,.hero-divider,.hero-tags,.hero-btns').forEach(el=>{
+  el.style.animationFillMode='forwards';
+});
+</script>
+</body>
+</html>
